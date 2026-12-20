@@ -1,0 +1,6 @@
+{
+  "name": "GLASS POD",
+  "description": "Classic Soul. Future Sound. A futuristic glassmorphism music player combining the iconic iPod click wheel, Niagara Launcher-inspired alphabetical edge scrolling, real-time Persian and English search, and real local audio playback.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

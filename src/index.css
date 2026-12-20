@@ -1,0 +1,641 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --gp-bg: #eef1f6;
+    --gp-bg-secondary: #e4e8f0;
+    --gp-surface: rgba(255, 255, 255, 0.72);
+    --gp-surface-hover: rgba(255, 255, 255, 0.88);
+    --gp-surface-strong: rgba(255, 255, 255, 0.92);
+    --gp-surface-subtle: rgba(15, 23, 42, 0.045);
+    --gp-border: rgba(15, 23, 42, 0.09);
+    --gp-border-strong: rgba(15, 23, 42, 0.16);
+    --gp-text: #0c1017;
+    --gp-text-secondary: #535e70;
+    --gp-text-muted: #768196;
+    --gp-accent: #2b7de9;
+    --gp-accent-soft: rgba(43, 125, 233, 0.13);
+    --gp-accent-glow: rgba(43, 125, 233, 0.24);
+    --gp-accent-ink: #0b4a9f;
+    --gp-silver: #7c8799;
+    --gp-glass-blur: 22px;
+    --gp-device-shell: linear-gradient(165deg, rgba(242, 244, 248, 0.86) 0%, rgba(226, 229, 235, 0.78) 52%, rgba(203, 208, 217, 0.86) 100%);
+    --gp-device-edge: rgba(255, 255, 255, 0.72);
+    --gp-wheel-surface: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.94), rgba(240, 242, 246, 0.88) 70%, rgba(224, 228, 235, 0.92) 100%);
+    --gp-wheel-center: linear-gradient(180deg, rgba(190, 195, 204, 0.92) 0%, rgba(245, 247, 250, 0.98) 68%, rgba(232, 236, 242, 0.95) 100%);
+    --gp-wheel-glyph: #7c828d;
+    --gp-shadow-device: 0 30px 65px -22px rgba(15, 23, 42, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.95), inset 0 -2px 6px rgba(15, 23, 42, 0.12);
+    --gp-shadow-panel: 0 12px 40px -20px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    --font-display: "Outfit", "Vazirmatn", sans-serif;
+    --font-body: "Manrope", "Vazirmatn", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  .dark {
+    --gp-bg: #08090d;
+    --gp-bg-secondary: #15171d;
+    --gp-surface: rgba(255, 255, 255, 0.055);
+    --gp-surface-hover: rgba(255, 255, 255, 0.095);
+    --gp-surface-strong: rgba(21, 23, 29, 0.82);
+    --gp-surface-subtle: rgba(255, 255, 255, 0.035);
+    --gp-border: rgba(255, 255, 255, 0.09);
+    --gp-border-strong: rgba(255, 255, 255, 0.18);
+    --gp-text: #f5f7fb;
+    --gp-text-secondary: #9aa3b2;
+    --gp-text-muted: #6e7787;
+    --gp-accent: #83bfff;
+    --gp-accent-soft: rgba(131, 191, 255, 0.15);
+    --gp-accent-glow: rgba(131, 191, 255, 0.34);
+    --gp-accent-ink: #b8dcff;
+    --gp-silver: #c2c9d4;
+    --gp-device-shell: linear-gradient(165deg, rgba(32, 36, 44, 0.78) 0%, rgba(12, 14, 19, 0.86) 55%, rgba(6, 7, 10, 0.92) 100%);
+    --gp-device-edge: rgba(255, 255, 255, 0.18);
+    --gp-wheel-surface: radial-gradient(circle at 50% 35%, rgba(56, 62, 74, 0.72), rgba(32, 36, 44, 0.82) 70%, rgba(22, 25, 31, 0.9) 100%);
+    --gp-wheel-center: linear-gradient(180deg, rgba(16, 18, 24, 0.95) 0%, rgba(36, 40, 49, 0.86) 65%, rgba(50, 56, 67, 0.82) 100%);
+    --gp-wheel-glyph: rgba(255, 255, 255, 0.82);
+    --gp-shadow-device: 0 38px 85px -20px rgba(0, 0, 0, 0.92), inset 0 1px 1px rgba(255, 255, 255, 0.28), inset 0 -2px 8px rgba(0, 0, 0, 0.55);
+    --gp-shadow-panel: 0 24px 60px -28px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--gp-bg);
+    color: var(--gp-text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-panel {
+  background: var(--gp-surface);
+  border: 1px solid var(--gp-border);
+  backdrop-filter: blur(var(--gp-glass-blur)) saturate(145%);
+  -webkit-backdrop-filter: blur(var(--gp-glass-blur)) saturate(145%);
+  box-shadow: var(--gp-shadow-panel);
+}
+
+.glass-device {
+  background: var(--gp-device-shell);
+  border: 1px solid var(--gp-device-edge);
+  backdrop-filter: blur(calc(var(--gp-glass-blur) + 10px)) saturate(165%);
+  -webkit-backdrop-filter: blur(calc(var(--gp-glass-blur) + 10px)) saturate(165%);
+  box-shadow: var(--gp-shadow-device);
+}
+
+.glass-wheel {
+  background: var(--gp-wheel-surface);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.18),
+    0 2px 10px -4px rgba(0, 0, 0, 0.35);
+}
+
+.glass-wheel-center {
+  background: var(--gp-wheel-center);
+  border: 1px solid var(--gp-border);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.2),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.22);
+}
+
+/* Explicit classic iPod Classic glass shell finish overrides */
+[data-shell="silver"] {
+  --gp-device-shell: linear-gradient(165deg, rgba(244, 246, 250, 0.9) 0%, rgba(226, 229, 236, 0.82) 52%, rgba(202, 208, 218, 0.88) 100%);
+  --gp-device-edge: rgba(255, 255, 255, 0.78);
+  --gp-wheel-surface: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.95), rgba(240, 242, 247, 0.9) 70%, rgba(223, 228, 236, 0.94) 100%);
+  --gp-wheel-center: linear-gradient(180deg, rgba(188, 194, 204, 0.92) 0%, rgba(246, 248, 251, 0.98) 68%, rgba(232, 236, 242, 0.95) 100%);
+}
+
+[data-shell="obsidian"] {
+  --gp-device-shell: linear-gradient(165deg, rgba(32, 36, 44, 0.82) 0%, rgba(12, 14, 19, 0.88) 55%, rgba(6, 7, 10, 0.94) 100%);
+  --gp-device-edge: rgba(255, 255, 255, 0.18);
+  --gp-wheel-surface: radial-gradient(circle at 50% 35%, rgba(56, 62, 74, 0.78), rgba(32, 36, 44, 0.85) 70%, rgba(22, 25, 31, 0.92) 100%);
+  --gp-wheel-center: linear-gradient(180deg, rgba(16, 18, 24, 0.95) 0%, rgba(36, 40, 49, 0.88) 65%, rgba(50, 56, 67, 0.84) 100%);
+}
+
+[data-shell="graphite"] {
+  --gp-device-shell: linear-gradient(165deg, rgba(96, 104, 120, 0.78) 0%, rgba(56, 62, 74, 0.84) 55%, rgba(36, 40, 49, 0.9) 100%);
+  --gp-device-edge: rgba(255, 255, 255, 0.28);
+  --gp-wheel-surface: radial-gradient(circle at 50% 35%, rgba(114, 122, 138, 0.72), rgba(74, 80, 94, 0.82) 70%, rgba(54, 58, 68, 0.9) 100%);
+  --gp-wheel-center: linear-gradient(180deg, rgba(50, 56, 66, 0.92) 0%, rgba(92, 100, 116, 0.85) 68%, rgba(118, 126, 142, 0.82) 100%);
+}
+
+[data-shell="silver"] .glass-wheel > button:not(.glass-wheel-center) {
+  color: #6b7280;
+}
+
+[data-shell="obsidian"] .glass-wheel > button:not(.glass-wheel-center) {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+[data-shell="graphite"] .glass-wheel > button:not(.glass-wheel-center) {
+  color: rgba(244, 246, 251, 0.9);
+}
+
+[data-shell="midnight"] {
+  --gp-device-shell: linear-gradient(165deg, rgba(48, 78, 120, 0.86) 0%, rgba(22, 38, 62, 0.9) 55%, rgba(11, 20, 34, 0.95) 100%);
+  --gp-device-edge: rgba(148, 197, 255, 0.3);
+  --gp-wheel-surface: radial-gradient(circle at 50% 35%, rgba(66, 98, 144, 0.82), rgba(34, 54, 86, 0.88) 70%, rgba(18, 30, 50, 0.94) 100%);
+  --gp-wheel-center: linear-gradient(180deg, rgba(20, 34, 56, 0.94) 0%, rgba(44, 70, 108, 0.88) 68%, rgba(72, 104, 150, 0.85) 100%);
+}
+
+[data-shell="midnight"] .glass-wheel > button:not(.glass-wheel-center) {
+  color: rgba(235, 244, 255, 0.9);
+}
+
+[data-shell="rose-gold"] {
+  --gp-device-shell: linear-gradient(165deg, rgba(236, 198, 190, 0.92) 0%, rgba(212, 166, 158, 0.86) 52%, rgba(176, 126, 118, 0.9) 100%);
+  --gp-device-edge: rgba(255, 240, 236, 0.72);
+  --gp-wheel-surface: radial-gradient(circle at 50% 35%, rgba(250, 226, 220, 0.92), rgba(228, 190, 182, 0.88) 70%, rgba(204, 160, 152, 0.92) 100%);
+  --gp-wheel-center: linear-gradient(180deg, rgba(172, 122, 114, 0.92) 0%, rgba(238, 208, 200, 0.96) 68%, rgba(222, 182, 174, 0.94) 100%);
+}
+
+[data-shell="rose-gold"] .glass-wheel > button:not(.glass-wheel-center) {
+  color: #5c3a35;
+}
+
+[data-shell="custom"] .glass-wheel > button:not(.glass-wheel-center) {
+  color: var(--gp-wheel-glyph);
+}
+
+/* Shell Material Texture Overlays */
+.glass-device[data-texture="matte"]::before,
+.glass-device[data-texture="metallic"]::before,
+.glass-device[data-texture="glass"]::before,
+.glass-device[data-texture="carbon"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass-device[data-texture="matte"]::before {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 4px 4px;
+  opacity: 0.65;
+}
+
+.glass-device[data-texture="metallic"]::before {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.045) 0px,
+      rgba(255, 255, 255, 0.01) 1px,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 3px
+    ),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.16) 0%, transparent 42%, rgba(255, 255, 255, 0.08) 100%);
+  opacity: 0.9;
+}
+
+.glass-device[data-texture="glass"]::before {
+  background:
+    linear-gradient(142deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.05) 32%, transparent 56%, rgba(255, 255, 255, 0.11) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.glass-device[data-texture="carbon"]::before {
+  background-color: rgba(8, 10, 14, 0.28);
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.055) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.055) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(0, 0, 0, 0.28) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(0, 0, 0, 0.28) 75%);
+  background-size: 10px 10px;
+  background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+  opacity: 0.85;
+}
+
+/* Glowing accent ClickWheel halo */
+.wheel-glow-ring {
+  border-color: color-mix(in srgb, var(--gp-accent) 62%, transparent) !important;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--gp-accent) 35%, transparent),
+    0 0 22px -2px color-mix(in srgb, var(--gp-accent) 55%, transparent),
+    0 0 42px -10px color-mix(in srgb, var(--gp-accent) 42%, transparent),
+    inset 0 0 18px color-mix(in srgb, var(--gp-accent) 16%, transparent),
+    inset 0 1px 2px rgba(255, 255, 255, 0.2) !important;
+}
+
+.wheel-glow-ring-playing {
+  animation: gp-wheel-glow 2.6s ease-in-out infinite;
+}
+
+@keyframes gp-wheel-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--gp-accent) 40%, transparent),
+      0 0 20px -2px color-mix(in srgb, var(--gp-accent) 50%, transparent),
+      0 0 38px -10px color-mix(in srgb, var(--gp-accent) 38%, transparent),
+      inset 0 0 14px color-mix(in srgb, var(--gp-accent) 14%, transparent),
+      inset 0 1px 2px rgba(255, 255, 255, 0.2);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1.5px color-mix(in srgb, var(--gp-accent) 72%, transparent),
+      0 0 30px 2px color-mix(in srgb, var(--gp-accent) 76%, transparent),
+      0 0 56px -6px color-mix(in srgb, var(--gp-accent) 58%, transparent),
+      inset 0 0 22px color-mix(in srgb, var(--gp-accent) 24%, transparent),
+      inset 0 1px 2px rgba(255, 255, 255, 0.28);
+  }
+}
+
+/* Optional Light / White iPod Display Screen */
+.ipod-screen-light {
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%) !important;
+  border-color: rgba(15, 23, 42, 0.22) !important;
+  box-shadow: inset 0 2px 10px rgba(15, 23, 42, 0.14) !important;
+  color: #0f172a !important;
+}
+
+.ipod-screen-light .text-white {
+  color: #0f172a !important;
+}
+
+.ipod-screen-light [class*="text-white/"] {
+  color: #334155 !important;
+}
+
+.ipod-screen-light [class*="text-white/5"],
+.ipod-screen-light [class*="text-white/4"] {
+  color: #64748b !important;
+}
+
+.ipod-screen-light [class*="text-rose-300"] {
+  color: #be123c !important;
+}
+
+.ipod-screen-light [class*="border-white/"] {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+.ipod-screen-light [class*="bg-black/"] {
+  background-color: rgba(15, 23, 42, 0.06) !important;
+}
+
+.ipod-screen-light [class*="bg-white/"] {
+  background-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+.ipod-screen-light [class*="bg-white/15"],
+.ipod-screen-light [class*="bg-white/20"] {
+  background-color: rgba(15, 23, 42, 0.14) !important;
+}
+
+.ipod-screen-light input::placeholder {
+  color: #64748b !important;
+}
+
+.ipod-screen-light .gp-range::-webkit-slider-runnable-track {
+  background: rgba(15, 23, 42, 0.16);
+}
+
+.ipod-screen-light .gp-range::-webkit-slider-thumb {
+  background: #ffffff;
+}
+
+.ipod-screen-light [class*="hover:text-white"]:hover {
+  color: #0f172a !important;
+}
+
+.ipod-screen-light [class*="hover:bg-white/"]:hover {
+  background-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+/* Font preset overrides */
+[data-font="modern"] {
+  --font-display: "Outfit", "Vazirmatn", sans-serif;
+  --font-body: "Manrope", "Vazirmatn", sans-serif;
+}
+
+[data-font="vazirmatn"] {
+  --font-display: "Vazirmatn", "Outfit", sans-serif;
+  --font-body: "Vazirmatn", "Manrope", sans-serif;
+}
+
+[data-font="classic"] {
+  --font-display: "Playfair Display", "Noto Naskh Arabic", serif;
+  --font-body: "Noto Naskh Arabic", "Manrope", serif;
+}
+
+[data-font="rounded"] {
+  --font-display: "Nunito", "Vazirmatn", sans-serif;
+  --font-body: "Nunito", "Vazirmatn", sans-serif;
+}
+
+[data-font="mono"] {
+  --font-display: "JetBrains Mono", "Vazirmatn", monospace;
+  --font-body: "JetBrains Mono", "Vazirmatn", monospace;
+}
+
+[data-font="persian-serif"] {
+  --font-display: "Lalezar", "Outfit", serif;
+  --font-body: "Noto Naskh Arabic", "Vazirmatn", serif;
+}
+
+[data-font="rubik"] {
+  --font-display: "Rubik", "Vazirmatn", sans-serif;
+  --font-body: "Rubik", "Vazirmatn", sans-serif;
+}
+
+[data-font="space-grotesk"] {
+  --font-display: "Space Grotesk", "Vazirmatn", sans-serif;
+  --font-body: "Space Grotesk", "Noto Sans Arabic", sans-serif;
+}
+
+[data-font="sora"] {
+  --font-display: "Sora", "Vazirmatn", sans-serif;
+  --font-body: "Sora", "Noto Sans Arabic", sans-serif;
+}
+
+[data-font="syne"] {
+  --font-display: "Syne", "Lalezar", sans-serif;
+  --font-body: "Manrope", "Vazirmatn", sans-serif;
+}
+
+[data-font="poppins"] {
+  --font-display: "Poppins", "Vazirmatn", sans-serif;
+  --font-body: "Poppins", "Noto Sans Arabic", sans-serif;
+}
+
+[data-font="cinzel"] {
+  --font-display: "Cinzel", "Amiri", serif;
+  --font-body: "Amiri", "Manrope", serif;
+}
+
+[data-font="caveat"] {
+  --font-display: "Caveat", "Mirza", cursive;
+  --font-body: "Mirza", "Nunito", cursive;
+}
+
+[data-font="markazi"] {
+  --font-display: "Markazi Text", "Playfair Display", serif;
+  --font-body: "Markazi Text", "Manrope", serif;
+}
+
+[data-font="amiri"] {
+  --font-display: "Amiri", "Playfair Display", serif;
+  --font-body: "Amiri", "Manrope", serif;
+}
+
+[data-font="mirza"] {
+  --font-display: "Mirza", "Outfit", cursive;
+  --font-body: "Mirza", "Vazirmatn", sans-serif;
+}
+
+[data-font="noto-sans-ar"] {
+  --font-display: "Noto Sans Arabic", "Outfit", sans-serif;
+  --font-body: "Noto Sans Arabic", "Manrope", sans-serif;
+}
+
+.glass-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.glass-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.glass-scroll::-webkit-scrollbar-thumb {
+  background: var(--gp-border-strong);
+  border-radius: 9999px;
+}
+
+.ambient-backdrop {
+  background-image:
+    radial-gradient(65% 55% at 14% 12%, color-mix(in srgb, var(--gp-accent) 18%, transparent), transparent 65%),
+    radial-gradient(50% 45% at 88% 18%, color-mix(in srgb, var(--gp-silver) 14%, transparent), transparent 68%),
+    radial-gradient(55% 45% at 62% 95%, color-mix(in srgb, var(--gp-accent) 10%, transparent), transparent 70%);
+}
+
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl {
+  animation: vinyl-spin 10s linear infinite;
+  will-change: transform;
+  transform-origin: center;
+}
+
+.animate-vinyl-paused {
+  animation: vinyl-spin 10s linear infinite;
+  animation-play-state: paused;
+  transform-origin: center;
+}
+
+.animate-vinyl-fast {
+  animation: vinyl-spin 5.5s linear infinite;
+  will-change: transform;
+  transform-origin: center;
+}
+
+.animate-vinyl-fast-paused {
+  animation: vinyl-spin 5.5s linear infinite;
+  animation-play-state: paused;
+  transform-origin: center;
+}
+
+@keyframes gp-cover-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.animate-cover-pulse {
+  animation: gp-cover-pulse 1.5s ease-in-out infinite;
+  will-change: transform;
+  transform-origin: center;
+}
+
+.animate-cover-pulse-paused {
+  animation: gp-cover-pulse 1.5s ease-in-out infinite;
+  animation-play-state: paused;
+  transform-origin: center;
+}
+
+@keyframes gp-cover-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(1.5deg);
+  }
+}
+
+.animate-cover-float {
+  animation: gp-cover-float 2.6s ease-in-out infinite;
+  will-change: transform;
+  transform-origin: center;
+}
+
+.animate-cover-float-paused {
+  animation: gp-cover-float 2.6s ease-in-out infinite;
+  animation-play-state: paused;
+  transform-origin: center;
+}
+
+@keyframes gp-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-gp-in {
+  animation: gp-fade-in 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes gp-lyric-pulse {
+  0%, 100% {
+    transform: translateY(0px) scale(1.04);
+    text-shadow: 0 0 14px color-mix(in srgb, var(--gp-accent) 45%, transparent);
+  }
+  50% {
+    transform: translateY(-1.5px) scale(1.065);
+    text-shadow: 0 0 24px color-mix(in srgb, var(--gp-accent) 78%, transparent);
+  }
+}
+
+@keyframes gp-lyric-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.gp-lyric-active {
+  animation: gp-lyric-pulse 2.4s ease-in-out infinite;
+  will-change: transform, text-shadow;
+}
+
+.gp-lyric-line {
+  transition:
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 320ms ease,
+    background-color 360ms ease,
+    box-shadow 360ms ease;
+  will-change: transform, opacity, filter;
+}
+
+.gp-lyric-fade-in {
+  animation: gp-lyric-enter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reduce-motion *:not([data-cover-anim="true"]):not([data-lyric-anim="true"]),
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* Custom sleek range input for seek & volume */
+input[type="range"].gp-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].gp-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--gp-border-strong);
+}
+
+input[type="range"].gp-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 14px;
+  width: 14px;
+  border-radius: 9999px;
+  background: var(--gp-text);
+  border: 2px solid var(--gp-accent);
+  margin-top: -5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].gp-range:hover::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+
+input[type="range"].gp-range::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--gp-border-strong);
+}
+
+input[type="range"].gp-range::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  border-radius: 9999px;
+  background: var(--gp-text);
+  border: 2px solid var(--gp-accent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Safe-area spacing helpers */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gp-in {
+    animation: none !important;
+  }
+}

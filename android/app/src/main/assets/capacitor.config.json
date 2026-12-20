@@ -1,0 +1,15 @@
+{
+	"appId": "com.betapod.player",
+	"appName": "BETA POD",
+	"webDir": "dist",
+	"backgroundColor": "#08090D",
+	"server": {
+		"androidScheme": "https"
+	},
+	"android": {
+		"backgroundColor": "#08090D",
+		"allowMixedContent": false,
+		"captureInput": true,
+		"webContentsDebuggingEnabled": false
+	}
+}
